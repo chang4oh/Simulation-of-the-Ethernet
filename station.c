@@ -1,36 +1,29 @@
 /*
-Author: Chang Oh
-Course: CS 5310
-Project: Simulation of the Ethernet
+    Author: Chang Oh
+    Course: CS 5310
+    Project: Simulation of the Ethernet
 */
 
 /*
- * Station Process
- * Represents a computer node on the Ethernet
- * Handles frame transmission using CSMA/CD with exponential backoff
- */
+    Station Process
+    Represents a computer node on the Ethernet
+    Handles frame transmission using CSMA/CD with exponential backoff
+*/
 
 #include "ethernet.h"
 
-/* Station state variables */
+// Station state variables 
 int my_station_id;
 int bus_connection;
 FILE *activity_log;
 FILE *input_data;
 volatile int got_collision = 0;
 
-/**
- * Placeholder signal handler (not currently used)
- */
-void signal_handler(int sig) {
-    /* Reserved for future use */
-}
-
-/**
- * Checks if bus sent collision notification
- * timeout: how many milliseconds to wait
- * Returns 1 if collision occurred, 0 otherwise
- */
+/*
+    Checks if bus sent collision notification
+    timeout: how many milliseconds to wait
+    Returns 1 if collision occurred, 0 otherwise
+*/
 int check_collision_status(int timeout) {
     fd_set read_set;
     struct timeval wait_time;
@@ -56,30 +49,30 @@ int check_collision_status(int timeout) {
     return 0;
 }
 
-/**
- * Computes wait time using Binary Exponential Backoff
- * retries: number of collision attempts so far
- * Returns: random number of time slots to wait
+/*
+    Computes wait time using Binary Exponential Backoff
+    retries: number of collision attempts so far
+    Returns: random number of time slots to wait
  */
 int compute_backoff_delay(int retries) {
     int slot_limit;
     
-    /* Calculate maximum based on retry count */
+    //Calculate maximum based on retry count 
     if (retries <= BACKOFF_TRANSITION) {
-        slot_limit = (1 << retries) - 1; /* 2^retries - 1 */
+        slot_limit = (1 << retries) - 1; // 2^retries - 1 
     } else {
-        slot_limit = 1023; /* Cap at 1023 after transition point */
+        slot_limit = 1023; //Cap at 1023 after transition point 
     }
     
-    /* Random selection within range */
+    //Random selection within range 
     return rand() % (slot_limit + 1);
 }
 
-/**
- * Attempts to send a frame to destination
- * frame_id: identifier for this frame
- * target: destination station number
- * Returns: 1 if successful, 0 if failed after max retries
+/*
+    Attempts to send a frame to destination
+    frame_id: identifier for this frame
+    target: destination station number
+    Returns: 1 if successful, 0 if failed after max retries
  */
 int transmit_frame(int frame_id, int target) {
     Packet packet;
@@ -89,7 +82,7 @@ int transmit_frame(int frame_id, int target) {
     while (retry_count < MAX_RETRY_ATTEMPTS) {
         got_collision = 0;
         
-        /* Build and send first segment */
+        // Build and send first segment 
         packet.message_type = MSG_FIRST_PART;
         packet.source_id = my_station_id;
         packet.destination_id = target;
@@ -101,7 +94,7 @@ int transmit_frame(int frame_id, int target) {
                    frame_id, target);
         transmit_packet(bus_connection, &packet);
         
-        /* Check for collision during transmission */
+        // Check for collision during transmission 
         if (check_collision_status(SLOT_DURATION_MS / 2)) {
             retry_count++;
             write_log(activity_log, "A collision informed (during part 1 transmission)");
@@ -112,16 +105,16 @@ int transmit_frame(int frame_id, int target) {
                 return 0;
             }
             
-            /* Apply backoff algorithm */
+            // Apply backoff algorithm 
             wait_slots = compute_backoff_delay(retry_count);
             write_log(activity_log, "Wait for %d time slot(s) before retransmission", 
                        wait_slots);
             
             delay_milliseconds(wait_slots * SLOT_DURATION_MS);
-            continue; /* Try again from segment 1 */
+            continue; // Try again from segment 1 
         }
         
-        /* Send second segment */
+        //Send second segment 
         packet.message_type = MSG_SECOND_PART;
         packet.segment_num = 2;
         sprintf(packet.payload, "Frame %d, Segment 2", frame_id);
@@ -130,7 +123,7 @@ int transmit_frame(int frame_id, int target) {
                    frame_id, target);
         transmit_packet(bus_connection, &packet);
         
-        /* Wait one slot to confirm successful transmission */
+        // Wait one slot to confirm successful transmission 
         if (check_collision_status(SLOT_DURATION_MS)) {
             retry_count++;
             write_log(activity_log, "A collision informed (during uncertain period)");
@@ -141,7 +134,7 @@ int transmit_frame(int frame_id, int target) {
                 return 0;
             }
             
-            /* Apply backoff and retry */
+            // Apply backoff and retry 
             wait_slots = compute_backoff_delay(retry_count);
             write_log(activity_log, "Wait for %d time slot(s) before retransmission", 
                        wait_slots);
@@ -150,7 +143,7 @@ int transmit_frame(int frame_id, int target) {
             continue;
         }
         
-        /* Success */
+        // Success 
         write_log(activity_log, "Frame %d successfully sent to Station %d", 
                    frame_id, target);
         return 1;
@@ -161,23 +154,23 @@ int transmit_frame(int frame_id, int target) {
     return 0;
 }
 
-/**
- * Extracts destination from input line
- * line: input string to parse
- * destination: pointer to store result
- * Returns: 1 on success, 0 on failure
+/*
+    Extracts destination from input line
+    line: input string to parse
+    destination: pointer to store result
+    Returns: 1 on success, 0 on failure
  */
 int parse_destination(char *line, int *destination) {
     char *segment;
     
-    /* Format: "Frame X, To Station Y" */
+    // Format: "Frame X, To Station Y" 
     segment = strtok(line, ",");
     if (!segment) return 0;
     
     segment = strtok(NULL, ",");
     if (!segment) return 0;
     
-    /* Extract station number */
+    //Extract station number 
     if (sscanf(segment, " To Station %d", destination) == 1) {
         return 1;
     }
@@ -185,8 +178,8 @@ int parse_destination(char *line, int *destination) {
     return 0;
 }
 
-/**
- * Main entry point for Station Process
+/*
+    Main entry point for Station Process
  */
 int main(int argc, char *argv[]) {
     char log_filename[64];
@@ -203,10 +196,10 @@ int main(int argc, char *argv[]) {
     my_station_id = atoi(argv[1]);
     const char *bus_hostname = argv[2];
     
-    /* Initialize random seed */
+    // Initialize random seed 
     srand(time(NULL) + my_station_id);
     
-    /* Open activity log */
+    // Open activity log 
     sprintf(log_filename, "station%d_log.txt", my_station_id);
     activity_log = fopen(log_filename, "w");
     if (!activity_log) {
@@ -216,7 +209,7 @@ int main(int argc, char *argv[]) {
     
     write_log(activity_log, "Station %d started", my_station_id);
     
-    /* Open input data file */
+    // Open input data file 
     sprintf(input_filename, "station%d_input.txt", my_station_id);
     input_data = fopen(input_filename, "r");
     if (!input_data) {
@@ -228,7 +221,7 @@ int main(int argc, char *argv[]) {
     
     write_log(activity_log, "Reading input from: %s", input_filename);
     
-    /* Connect to bus */
+    // Connect to bus 
     write_log(activity_log, "Connecting to bus at %s:%d", bus_hostname, BUS_PORT);
     bus_connection = connect_to_bus(bus_hostname, BUS_PORT);
     if (bus_connection < 0) {
@@ -238,40 +231,40 @@ int main(int argc, char *argv[]) {
         exit(1);
     }
     
-    /* Register with bus */
+    // Register with bus 
     Packet registration;
     registration.message_type = MSG_STATION_REGISTER;
     registration.source_id = my_station_id;
     transmit_packet(bus_connection, &registration);
     
-    /* Wait for acknowledgment */
+    // Wait for acknowledgment 
     Packet ack;
     if (receive_packet(bus_connection, &ack) > 0 && ack.message_type == MSG_ACKNOWLEDGE) {
         write_log(activity_log, "Successfully registered with bus");
     }
     
-    /* Small delay for synchronization */
+    // Small delay for synchronization 
     delay_milliseconds(1000);
     
     write_log(activity_log, "Starting frame transmission...");
     
-    /* Process input file */
+    //Process input file 
     while (fgets(line, sizeof(line), input_data)) {
-        /* Remove newline */
+        // Remove newline 
         line[strcspn(line, "\n")] = 0;
         
-        /* Skip empty lines */
+        // Skip empty lines 
         if (strlen(line) == 0) continue;
         
-        /* Parse line */
+        // Parse line 
         if (parse_destination(line, &target_station)) {
             write_log(activity_log, "Processing: %s", line);
             
-            /* Transmit the frame */
+            // Transmit the frame 
             transmit_frame(current_frame, target_station);
             current_frame++;
             
-            /* Brief delay between frames */
+            // Brief delay between frames 
             delay_milliseconds(SLOT_DURATION_MS);
         } else {
             write_log(activity_log, "Invalid input line: %s", line);
@@ -280,7 +273,7 @@ int main(int argc, char *argv[]) {
     
     write_log(activity_log, "All frames processed. Station %d terminating.", my_station_id);
     
-    /* Cleanup */
+    // Cleanup 
     close(bus_connection);
     fclose(input_data);
     fclose(activity_log);

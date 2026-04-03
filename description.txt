@@ -1,8 +1,6 @@
-/*
 Author: Chang Oh
 Course: CS 5310
 Project: Simulation of the Ethernet
-*/
 
 What I have done:
 C language to build a simulation of the ethernet

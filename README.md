@@ -67,55 +67,55 @@ You will get this after "cat cbp_log.txt" command
 [16:47:20] CBP listening on port 8000
 
 You will get this after "cat station1_log.txt" command
-[16:52:32] Station 1 started
-[16:52:32] Reading input from: station1_input.txt  
-[16:52:32] Connecting to CBP at 127.0.0.1:8000
-[16:52:32] Successfully registered with CBP
-[16:52:33] Starting frame transmission...
-[16:52:33] Processing: Frame 1
-[16:52:33] Send part 1 of frame 1 to Station 3
-[16:52:33] Send part 2 of frame 1 to Station 3
-[16:52:33] Frame 1 successfully sent to Station 3  
-[16:52:33] Processing: Frame 2
-[16:52:33] Send part 1 of frame 2 to Station 2
-[16:52:33] Send part 2 of frame 2 to Station 2
-[16:52:34] Frame 2 successfully sent to Station 2  
-[16:52:34] Processing: Frame 3
-[16:52:34] Send part 1 of frame 3 to Station 3
-[16:52:34] Send part 2 of frame 3 to Station 3
-[16:52:34] Frame 3 successfully sent to Station 3  
-[16:52:34] Processing: Frame 4
-[16:52:34] Send part 1 of frame 4 to Station 2
-[16:52:34] Send part 2 of frame 4 to Station 2
-[16:52:34] Frame 4 successfully sent to Station 2  
-[16:52:34] All frames processed. Station 1 terminating.
+[18:49:55] Station 1 started
+[18:49:55] Reading input from: station1_input.txt
+[18:49:55] Connecting to bus at 127.0.0.1:8000
+[18:49:55] Successfully registered with bus
+[18:49:56] Starting frame transmission...
+[18:49:56] Processing: Frame 1
+[18:49:56] Send part 1 of frame 1 to Station 3
+[18:49:56] Send part 2 of frame 1 to Station 3
+[18:49:56] Frame 1 successfully sent to Station 3
+[18:49:56] Processing: Frame 2
+[18:49:56] Send part 1 of frame 2 to Station 2
+[18:49:56] Send part 2 of frame 2 to Station 2
+[18:49:56] Frame 2 successfully sent to Station 2
+[18:49:56] Processing: Frame 3
+[18:49:56] Send part 1 of frame 3 to Station 3
+[18:49:56] Send part 2 of frame 3 to Station 3
+[18:49:57] Frame 3 successfully sent to Station 3
+[18:49:57] Processing: Frame 4
+[18:49:57] Send part 1 of frame 4 to Station 2
+[18:49:57] Send part 2 of frame 4 to Station 2
+[18:49:57] Frame 4 successfully sent to Station 2
+[18:49:57] All frames processed. Station 1 terminating.
 
 You will get this after "cat station2_log.txt" command
-[16:54:17] Station 2 started
-[16:54:17] Reading input from: station2_input.txt  
-[16:54:17] Connecting to CBP at 127.0.0.1:8000
-[16:54:17] Successfully registered with CBP
-[16:54:18] Starting frame transmission...
-[16:54:18] Processing: Frame 1
-[16:54:18] Send part 1 of frame 1 to Station 1
-[16:54:18] Send part 2 of frame 1 to Station 1
-[16:54:18] Frame 1 successfully sent to Station 1  
-[16:54:18] Processing: Frame 2
-[16:54:18] Send part 1 of frame 2 to Station 3
-[16:54:18] Send part 2 of frame 2 to Station 3
-[16:54:19] Frame 2 successfully sent to Station 3  
-[16:54:19] Processing: Frame 3
-[16:54:19] Send part 1 of frame 3 to Station 1
-[16:54:19] Send part 2 of frame 3 to Station 1
-[16:54:19] Frame 3 successfully sent to Station 1  
-[16:54:19] All frames processed. Station 2 terminating.
+[18:49:52] Station 2 started
+[18:49:52] Reading input from: station2_input.txt
+[18:49:52] Connecting to bus at 127.0.0.1:8000
+[18:49:52] Successfully registered with bus
+[18:49:53] Starting frame transmission...
+[18:49:53] Processing: Frame 1
+[18:49:53] Send part 1 of frame 1 to Station 1
+[18:49:53] Send part 2 of frame 1 to Station 1
+[18:49:53] Frame 1 successfully sent to Station 1
+[18:49:53] Processing: Frame 2
+[18:49:53] Send part 1 of frame 2 to Station 3
+[18:49:53] Send part 2 of frame 2 to Station 3
+[18:49:54] Frame 2 successfully sent to Station 3
+[18:49:54] Processing: Frame 3
+[18:49:54] Send part 1 of frame 3 to Station 1
+[18:49:54] Send part 2 of frame 3 to Station 1
+[18:49:54] Frame 3 successfully sent to Station 1
+[18:49:54] All frames processed. Station 2 terminating.
 
 You will get this after "cat station3_log.txt" command
-[16:54:28] Station 3 started
-[16:54:28] Reading input from: station3_input.txt  
-[16:54:28] Connecting to CBP at 127.0.0.1:8000
-[16:54:28] Successfully registered with CBP
-[16:54:29] Starting frame transmission...
-[16:54:29] Processing: Frame 1
-[16:54:29] Send part 1 of frame 1 to Station 2
-[16:54:29] Send part 2 of frame 1 to Station 2
+[18:50:16] Station 3 started
+[18:50:16] Reading input from: station3_input.txt
+[18:50:16] Connecting to bus at 127.0.0.1:8000
+[18:50:16] Successfully registered with bus
+[18:50:17] Starting frame transmission...
+[18:50:17] Processing: Frame 1
+[18:50:17] Send part 1 of frame 1 to Station 2
+[18:50:17] Send part 2 of frame 1 to Station 2
