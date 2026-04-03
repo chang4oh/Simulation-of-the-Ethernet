@@ -1,0 +1,68 @@
+/*
+Author: Chang Oh
+Course: CS 5310
+Project: Simulation of the Ethernet
+*/
+
+What I have done:
+C language to build a simulation of the ethernet
+CBP Communication Bus Process
+Station Process to simulate computers on the network
+Chose TCP instead of UDP, reliability vs speed, respectively
+
+Bus Program:
+- Receives messages from stations
+- Detects when stations try to send at the same time (collisions)
+- Sends messages to the right destination
+- Tells stations when collisions happen
+- Supports up to 10 stations
+- Logs everything that happens
+ 
+Station Program:
+- Reads what to send from a file
+- Sends each message in 2 parts
+- Waits random time after collisions (backoff)
+- After 1st collision: waits 0-1 time slots
+- After 2nd collision: waits 0-3 time slots
+- Doubles each time up to 10 collisions
+- Gives up after 16 tries
+ 
+Collision Detection:
+- Bus remembers if it got part 1 and part 2
+- If new message comes while busy means collision
+- Tells both stations to retry
+ 
+Backoff:
+- Use random numbers to pick wait time
+- Wait time doubles after each collision
+ 
+Communication:
+- Used TCP sockets (more reliable)
+- Bus listens for connections
+- Stations connect and send messages
+- Used select() to handle multiple stations
+
+Things I have done
+- Getting select() to work - took some time reading man pages
+- Making sure collision detection catches all 3 cases
+- Random number generation for backoff 
+- Coordinating the bus and stations 
+- Figuring out when a frame is either complete or collision
+
+What I learned
+- Handling collision detection
+- How to use BEBO backoff algorithm
+- learning sockets in C 
+- Ethernet collision detection actually works
+- How to coordinate multiple processes
+- Debugging with log files
+
+Everything required in the assignment:
+- Communication bus that detects collisions
+- Stations that send 2-part frames
+- CSMA/CD protocol (check before sending)
+- Binary exponential backoff
+- All 3 collision types detected
+- Logging as specified
+- Can handle up to 10 stations
+- Input file format working
